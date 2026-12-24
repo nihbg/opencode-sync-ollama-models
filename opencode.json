@@ -1,0 +1,774 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "superpowers@git+https://github.com/obra/superpowers.git"
+  ],
+  "provider": {
+    "llama.cpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama-server (local)",
+      "options": {
+        "baseURL": "http://jammyserv:11434/v1"
+      },
+      "models": {
+        "../llama-models/Qwen3.8-27B-UD-Q4_K_M.gguf": {
+          "name": "../llama-models/Qwen3.8-27B-UD-Q4_K_M.gguf",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "../llama-models/Qwen3.8-Flash-Next/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf": {
+          "name": "../llama-models/Qwen3.8-Flash-Next/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "../llama-models/Qwen3.8-27B/Qwen3.8-27B-UD-Q5_K_M.gguf": {
+          "name": "../llama-models/Qwen3.8-27B/Qwen3.8-27B-UD-Q5_K_M.gguf",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        }
+      }
+    }
+  },
+  "providers": {
+    "local-ollama": {
+      "name": "Ollama",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://jammyserv:11434/v1",
+        "headerTimeout": false,
+        "timeout": false,
+        "chunkTimeout": 1200000
+      },
+      "models": {
+        "qwen3.8-flash-next:125b-a6b-q4_K_M-ctx256k": {
+          "modelID": "qwen3.8-flash-next:125b-a6b-q4_K_M-ctx256k",
+          "name": "qwen3.8-flash-next:125b-a6b-q4_K_M-ctx256k",
+          "limit": {
+            "context": 232144,
+            "output": 65536
+          }
+        },
+        "qwen3.8-flash-next:125b-a6b-q4_K_M-ctx1M": {
+          "modelID": "qwen3.8-flash-next:125b-a6b-q4_K_M-ctx1M",
+          "name": "qwen3.8-flash-next:125b-a6b-q4_K_M-ctx1M",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "nemotron-3.5-super:120b-ctx1M": {
+          "modelID": "nemotron-3.5-super:120b-ctx1M",
+          "name": "nemotron-3.5-super:120b-ctx1M",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "nemotron-3.5-lightning:30b-1M": {
+          "modelID": "nemotron-3.5-lightning:30b-1M",
+          "name": "nemotron-3.5-lightning:30b-1M",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "qwen3.5:122b-ctx256k": {
+          "modelID": "qwen3.5:122b-ctx256k",
+          "name": "qwen3.5:122b-ctx256k"
+        },
+        "gpt-oss:120b": {
+          "modelID": "gpt-oss:120b",
+          "name": "gpt-oss:120b"
+        },
+        "qwen3.8:27b-ctx256k": {
+          "modelID": "qwen3.8:27b-ctx256k",
+          "name": "qwen3.8:27b-ctx256k"
+        },
+        "ornith:35b-ctx256k": {
+          "modelID": "ornith:35b-ctx256k",
+          "name": "ornith:35b-ctx256k"
+        },
+        "laguna-xs-2.1:q4_K_M-ctx256k": {
+          "modelID": "laguna-xs-2.1:q4_K_M-ctx256k",
+          "name": "laguna-xs-2.1:q4_K_M-ctx256k"
+        },
+        "nemotron-3-nano:30b-512k": {
+          "modelID": "nemotron-3-nano:30b-512k",
+          "name": "nemotron-3-nano:30b-512k"
+        },
+        "nemotron-cascade-2:30b-256k": {
+          "modelID": "nemotron-cascade-2:30b-256k",
+          "name": "nemotron-cascade-2:30b-256k"
+        },
+        "qwen3.6:35b-256k": {
+          "modelID": "qwen3.6:35b-256k",
+          "name": "qwen3.6:35b-256k"
+        },
+        "gemma4:31b-200k": {
+          "modelID": "gemma4:31b-200k",
+          "name": "gemma4:31b-200k"
+        },
+        "qwen3.5-256k:9b": {
+          "modelID": "qwen3.5-256k:9b",
+          "name": "qwen3.5-256k:9b"
+        },
+        "gpt-oss-256k:20b": {
+          "modelID": "gpt-oss-256k:20b",
+          "name": "gpt-oss-256k:20b"
+        },
+        "devstral-small-2:24b-384k": {
+          "modelID": "devstral-small-2:24b-384k",
+          "name": "devstral-small-2:24b-384k"
+        },
+        "nemotron-3-nano:4b-256k": {
+          "modelID": "nemotron-3-nano:4b-256k",
+          "name": "nemotron-3-nano:4b-256k"
+        },
+        "gemma4-e4b:64k": {
+          "modelID": "gemma4-e4b:64k",
+          "name": "gemma4-e4b:64k"
+        },
+        "gemma-4-26B-A4B-it-MXFP4_MOE:64k": {
+          "modelID": "gemma-4-26B-A4B-it-MXFP4_MOE:64k",
+          "name": "gemma-4-26B-A4B-it-MXFP4_MOE:64k"
+        },
+        "north-mini-code-1.0:q8_0-400K": {
+          "modelID": "north-mini-code-1.0:q8_0-400K",
+          "name": "north-mini-code-1.0:q8_0-400K"
+        },
+        "BgGPT-Gemma-3-27B-IT-Q4_K_M:latest": {
+          "modelID": "BgGPT-Gemma-3-27B-IT-Q4_K_M:latest",
+          "name": "BgGPT-Gemma-3-27B-IT-Q4_K_M:latest",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "BgGPT-Gemma-3-27B-IT:Q5_K_M-128k": {
+          "modelID": "BgGPT-Gemma-3-27B-IT:Q5_K_M-128k",
+          "name": "BgGPT-Gemma-3-27B-IT:Q5_K_M-128k",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "bge-m3:567m": {
+          "modelID": "bge-m3:567m",
+          "name": "bge-m3:567m",
+          "limit": {
+            "context": 8192
+          }
+        },
+        "bjoernb/qwen3-coder-30b:latest": {
+          "modelID": "bjoernb/qwen3-coder-30b:latest",
+          "name": "bjoernb/qwen3-coder-30b:latest",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "codellama:13b": {
+          "modelID": "codellama:13b",
+          "name": "codellama:13b",
+          "limit": {
+            "context": 16384
+          }
+        },
+        "codestral:22b": {
+          "modelID": "codestral:22b",
+          "name": "codestral:22b",
+          "limit": {
+            "context": 32768
+          }
+        },
+        "deepseek-coder-v2:16b": {
+          "modelID": "deepseek-coder-v2:16b",
+          "name": "deepseek-coder-v2:16b",
+          "limit": {
+            "context": 163840,
+            "output": 65536
+          }
+        },
+        "deepseek-r1:14b": {
+          "modelID": "deepseek-r1:14b",
+          "name": "deepseek-r1:14b",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "deepseek-r1:8b": {
+          "modelID": "deepseek-r1:8b",
+          "name": "deepseek-r1:8b",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "deepseek-r1:8b-128k": {
+          "modelID": "deepseek-r1:8b-128k",
+          "name": "deepseek-r1:8b-128k",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "deepseek-r1:8b-16k": {
+          "modelID": "deepseek-r1:8b-16k",
+          "name": "deepseek-r1:8b-16k",
+          "limit": {
+            "context": 16384
+          }
+        },
+        "deepseek-r1:8b-64k": {
+          "modelID": "deepseek-r1:8b-64k",
+          "name": "deepseek-r1:8b-64k",
+          "limit": {
+            "context": 65536
+          }
+        },
+        "gpt-oss:20b": {
+          "modelID": "gpt-oss:20b",
+          "name": "gpt-oss:20b",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "laguna-s-2.1:q4_K_M-ctx256k": {
+          "modelID": "laguna-s-2.1:q4_K_M-ctx256k",
+          "name": "laguna-s-2.1:q4_K_M-ctx256k",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "medgemma:27b-128k": {
+          "modelID": "medgemma:27b-128k",
+          "name": "medgemma:27b-128k",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "nemotron-3.5-lightning:30b": {
+          "modelID": "nemotron-3.5-lightning:30b",
+          "name": "nemotron-3.5-lightning:30b",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "nemotron-3.5-super:120b": {
+          "modelID": "nemotron-3.5-super:120b",
+          "name": "nemotron-3.5-super:120b",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "nemotron-mini:4b": {
+          "modelID": "nemotron-mini:4b",
+          "name": "nemotron-mini:4b",
+          "limit": {
+            "context": 4096
+          }
+        },
+        "nomic-embed-text-v2-moe:latest": {
+          "modelID": "nomic-embed-text-v2-moe:latest",
+          "name": "nomic-embed-text-v2-moe:latest",
+          "limit": {
+            "context": 512
+          }
+        },
+        "pazoff/bggpt-gemma-2-9b-it-v1.0.q4_k_m.gguf:latest": {
+          "modelID": "pazoff/bggpt-gemma-2-9b-it-v1.0.q4_k_m.gguf:latest",
+          "name": "pazoff/bggpt-gemma-2-9b-it-v1.0.q4_k_m.gguf:latest",
+          "limit": {
+            "context": 8192
+          }
+        },
+        "qwen3.5-64k:9b": {
+          "modelID": "qwen3.5-64k:9b",
+          "name": "qwen3.5-64k:9b",
+          "limit": {
+            "context": 65536
+          }
+        },
+        "qwen3.8-flash-next:125b-a6b-q4_K_M": {
+          "modelID": "qwen3.8-flash-next:125b-a6b-q4_K_M",
+          "name": "qwen3.8-flash-next:125b-a6b-q4_K_M",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "qwen3.8:27b": {
+          "modelID": "qwen3.8:27b",
+          "name": "qwen3.8:27b",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "qwen4:35b-a3b-q4_K_M": {
+          "modelID": "qwen4:35b-a3b-q4_K_M",
+          "name": "qwen4:35b-a3b-q4_K_M",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "qwen4:35b-a3b-q4_K_M-ctx1M": {
+          "modelID": "qwen4:35b-a3b-q4_K_M-ctx1M",
+          "name": "qwen4:35b-a3b-q4_K_M-ctx1M",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "qwen4:35b-a3b-q4_K_M-ctx256k": {
+          "modelID": "qwen4:35b-a3b-q4_K_M-ctx256k",
+          "name": "qwen4:35b-a3b-q4_K_M-ctx256k",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "qwen4:35b-a3b-q4_K_M-ctx512k": {
+          "modelID": "qwen4:35b-a3b-q4_K_M-ctx512k",
+          "name": "qwen4:35b-a3b-q4_K_M-ctx512k",
+          "limit": {
+            "context": 524288,
+            "output": 65536
+          }
+        },
+        "translategemma:27b": {
+          "modelID": "translategemma:27b",
+          "name": "translategemma:27b",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "x/z-image-turbo:bf16": {
+          "modelID": "x/z-image-turbo:bf16",
+          "name": "x/z-image-turbo:bf16"
+        },
+        "x/z-image-turbo:fp8": {
+          "modelID": "x/z-image-turbo:fp8",
+          "name": "x/z-image-turbo:fp8"
+        },
+        "x/z-image-turbo:latest": {
+          "modelID": "x/z-image-turbo:latest",
+          "name": "x/z-image-turbo:latest"
+        },
+        "Qwen4-35B-A3B-abliterated:mix-33g-ctx1M": {
+          "modelID": "Qwen4-35B-A3B-abliterated:mix-33g-ctx1M",
+          "name": "Qwen4-35B-A3B-abliterated:mix-33g-ctx1M",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "Qwen4-35B-A3B-abliterated:mix-33g-ctx256k": {
+          "modelID": "Qwen4-35B-A3B-abliterated:mix-33g-ctx256k",
+          "name": "Qwen4-35B-A3B-abliterated:mix-33g-ctx256k",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "Qwen4-35B-A3B-abliterated:mix-33g-ctx512k": {
+          "modelID": "Qwen4-35B-A3B-abliterated:mix-33g-ctx512k",
+          "name": "Qwen4-35B-A3B-abliterated:mix-33g-ctx512k",
+          "limit": {
+            "context": 524288
+          }
+        },
+        "orcarouter/Qwen4-35B-A3B-abliterated:mix-33g": {
+          "modelID": "orcarouter/Qwen4-35B-A3B-abliterated:mix-33g",
+          "name": "orcarouter/Qwen4-35B-A3B-abliterated:mix-33g",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "nemotron-3.5-super:120b-ctx256k": {
+          "modelID": "nemotron-3.5-super:120b-ctx256k",
+          "name": "nemotron-3.5-super:120b-ctx256k",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "nemotron-3.5-super:120b-ctx512k": {
+          "modelID": "nemotron-3.5-super:120b-ctx512k",
+          "name": "nemotron-3.5-super:120b-ctx512k",
+          "limit": {
+            "context": 524288
+          }
+        },
+        "inkling-2-mini:26b-a5b": {
+          "modelID": "inkling-2-mini:26b-a5b",
+          "name": "inkling-2-mini:26b-a5b",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "inkling-2-mini:26b-a5b-ctx1M": {
+          "modelID": "inkling-2-mini:26b-a5b-ctx1M",
+          "name": "inkling-2-mini:26b-a5b-ctx1M",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "inkling-2-mini:26b-a5b-ctx256k": {
+          "modelID": "inkling-2-mini:26b-a5b-ctx256k",
+          "name": "inkling-2-mini:26b-a5b-ctx256k",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "inkling-2-mini:26b-a5b-ctx512k": {
+          "modelID": "inkling-2-mini:26b-a5b-ctx512k",
+          "name": "inkling-2-mini:26b-a5b-ctx512k",
+          "limit": {
+            "context": 524288
+          }
+        },
+        "muse-glimmer-1.5:30b": {
+          "modelID": "muse-glimmer-1.5:30b",
+          "name": "muse-glimmer-1.5:30b",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "muse-glimmer-1.5:30b-ctx1M": {
+          "modelID": "muse-glimmer-1.5:30b-ctx1M",
+          "name": "muse-glimmer-1.5:30b-ctx1M",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "muse-glimmer-1.5:30b-ctx256k": {
+          "modelID": "muse-glimmer-1.5:30b-ctx256k",
+          "name": "muse-glimmer-1.5:30b-ctx256k",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "muse-glimmer-1.5:30b-ctx512k": {
+          "modelID": "muse-glimmer-1.5:30b-ctx512k",
+          "name": "muse-glimmer-1.5:30b-ctx512k",
+          "limit": {
+            "context": 524288
+          }
+        },
+        "mistral-5-nano:95b-a7b-q4_K_M": {
+          "modelID": "mistral-5-nano:95b-a7b-q4_K_M",
+          "name": "mistral-5-nano:95b-a7b-q4_K_M",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "mistral-5-nano:95b-a7b-q4_K_M-ctx1M": {
+          "modelID": "mistral-5-nano:95b-a7b-q4_K_M-ctx1M",
+          "name": "mistral-5-nano:95b-a7b-q4_K_M-ctx1M",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "mistral-5-nano:95b-a7b-q4_K_M-ctx256k": {
+          "modelID": "mistral-5-nano:95b-a7b-q4_K_M-ctx256k",
+          "name": "mistral-5-nano:95b-a7b-q4_K_M-ctx256k",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "mistral-5-nano:95b-a7b-q4_K_M-ctx512k": {
+          "modelID": "mistral-5-nano:95b-a7b-q4_K_M-ctx512k",
+          "name": "mistral-5-nano:95b-a7b-q4_K_M-ctx512k",
+          "limit": {
+            "context": 524288
+          }
+        }
+      }
+    },
+    "local02-ollama": {
+      "name": "Ollama",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://ubuntu2204:11434/v1",
+        "headerTimeout": false,
+        "timeout": false,
+        "chunkTimeout": 1200000
+      },
+      "models": {
+        "nemotron-3.5-lightning:30b-ctx512k-s2": {
+          "modelID": "nemotron-3.5-lightning:30b-ctx512k-s2",
+          "name": "nemotron-3.5-lightning:30b-ctx512k-s2",
+          "limit": {
+            "context": 524288,
+            "output": 65536
+          }
+        },
+        "k2-horizon:36b-ctx512k-s2": {
+          "modelID": "k2-horizon:36b-ctx512k-s2",
+          "name": "k2-horizon:36b-ctx512k-s2",
+          "limit": {
+            "context": 524288,
+            "output": 65536
+          }
+        },
+        "deepseek-r1:8b-ctx128k-s2": {
+          "modelID": "deepseek-r1:8b-ctx128k-s2",
+          "name": "deepseek-r1:8b-ctx128k-s2",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "flint:40b-ctx128k-s2": {
+          "modelID": "flint:40b-ctx128k-s2",
+          "name": "flint:40b-ctx128k-s2",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "flint:40b-ctx256k-s2": {
+          "modelID": "flint:40b-ctx256k-s2",
+          "name": "flint:40b-ctx256k-s2",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "gemma4:26b-128k-s2": {
+          "modelID": "gemma4:26b-128k-s2",
+          "name": "gemma4:26b-128k-s2",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "gemma4:26b-256k-s2": {
+          "modelID": "gemma4:26b-256k-s2",
+          "name": "gemma4:26b-256k-s2",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "gemma4:26b-64k-s2": {
+          "modelID": "gemma4:26b-64k-s2",
+          "name": "gemma4:26b-64k-s2",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "k2-horizon:36b-ctx128k-s2": {
+          "modelID": "k2-horizon:36b-ctx128k-s2",
+          "name": "k2-horizon:36b-ctx128k-s2",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "k2-horizon:36b-ctx256k-s2": {
+          "modelID": "k2-horizon:36b-ctx256k-s2",
+          "name": "k2-horizon:36b-ctx256k-s2",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "k2-horizon:36b-ctx64k-s2": {
+          "modelID": "k2-horizon:36b-ctx64k-s2",
+          "name": "k2-horizon:36b-ctx64k-s2",
+          "limit": {
+            "context": 65536
+          }
+        },
+        "nemotron-3.5-lightning:30b-ctx128k-s2": {
+          "modelID": "nemotron-3.5-lightning:30b-ctx128k-s2",
+          "name": "nemotron-3.5-lightning:30b-ctx128k-s2",
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        },
+        "nemotron-3.5-lightning:30b-ctx1M-s2": {
+          "modelID": "nemotron-3.5-lightning:30b-ctx1M-s2",
+          "name": "nemotron-3.5-lightning:30b-ctx1M-s2",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "nemotron-3.5-lightning:30b-ctx256k-s2": {
+          "modelID": "nemotron-3.5-lightning:30b-ctx256k-s2",
+          "name": "nemotron-3.5-lightning:30b-ctx256k-s2",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "qwen4:35b-a3b-q4_K_M-ctx1M-s2": {
+          "modelID": "qwen4:35b-a3b-q4_K_M-ctx1M-s2",
+          "name": "qwen4:35b-a3b-q4_K_M-ctx1M-s2",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        },
+        "qwen4:35b-a3b-q4_K_M-ctx256k-s2": {
+          "modelID": "qwen4:35b-a3b-q4_K_M-ctx256k-s2",
+          "name": "qwen4:35b-a3b-q4_K_M-ctx256k-s2",
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
+        "qwen4:35b-a3b-q4_K_M-ctx512k-s2": {
+          "modelID": "qwen4:35b-a3b-q4_K_M-ctx512k-s2",
+          "name": "qwen4:35b-a3b-q4_K_M-ctx512k-s2",
+          "limit": {
+            "context": 524288,
+            "output": 65536
+          }
+        },
+        "bge-m3:567m-s2": {
+          "modelID": "bge-m3:567m-s2",
+          "name": "bge-m3:567m-s2",
+          "limit": {
+            "context": 8192
+          }
+        },
+        "embeddinggemma-2:740m-s2": {
+          "modelID": "embeddinggemma-2:740m-s2",
+          "name": "embeddinggemma-2:740m-s2",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "gemma4:e2b-s2": {
+          "modelID": "gemma4:e2b-s2",
+          "name": "gemma4:e2b-s2",
+          "limit": {
+            "context": 131072
+          }
+        },
+        "mistral-5-nano:95b-a7b-q4_K_M-ctx1M-s2": {
+          "modelID": "mistral-5-nano:95b-a7b-q4_K_M-ctx1M-s2",
+          "name": "mistral-5-nano:95b-a7b-q4_K_M-ctx1M-s2",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "mistral-5-nano:95b-a7b-q4_K_M-ctx256k-s2": {
+          "modelID": "mistral-5-nano:95b-a7b-q4_K_M-ctx256k-s2",
+          "name": "mistral-5-nano:95b-a7b-q4_K_M-ctx256k-s2",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "mistral-5-nano:95b-a7b-q4_K_M-ctx512k-s2": {
+          "modelID": "mistral-5-nano:95b-a7b-q4_K_M-ctx512k-s2",
+          "name": "mistral-5-nano:95b-a7b-q4_K_M-ctx512k-s2",
+          "limit": {
+            "context": 524288
+          }
+        },
+        "muse-glimmer-1.5:30b-ctx1M-s2": {
+          "modelID": "muse-glimmer-1.5:30b-ctx1M-s2",
+          "name": "muse-glimmer-1.5:30b-ctx1M-s2",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "muse-glimmer-1.5:30b-ctx256k-s2": {
+          "modelID": "muse-glimmer-1.5:30b-ctx256k-s2",
+          "name": "muse-glimmer-1.5:30b-ctx256k-s2",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "muse-glimmer-1.5:30b-ctx512k-s2": {
+          "modelID": "muse-glimmer-1.5:30b-ctx512k-s2",
+          "name": "muse-glimmer-1.5:30b-ctx512k-s2",
+          "limit": {
+            "context": 524288
+          }
+        },
+        "nemotron-3.5-lightning:30b-s2": {
+          "modelID": "nemotron-3.5-lightning:30b-s2",
+          "name": "nemotron-3.5-lightning:30b-s2",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "qwen3.6:35b-ctx128k-s2": {
+          "modelID": "qwen3.6:35b-ctx128k-s2",
+          "name": "qwen3.6:35b-ctx128k-s2",
+          "limit": {
+            "context": 131072
+          }
+        },
+        "qwen3.6:35b-ctx256k-s2": {
+          "modelID": "qwen3.6:35b-ctx256k-s2",
+          "name": "qwen3.6:35b-ctx256k-s2",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "qwen3.6:35b-ctx64k-s2": {
+          "modelID": "qwen3.6:35b-ctx64k-s2",
+          "name": "qwen3.6:35b-ctx64k-s2",
+          "limit": {
+            "context": 65536
+          }
+        },
+        "todorov/bggpt:Gemma-3-4B-IT-Q4_K_M-s2": {
+          "modelID": "todorov/bggpt:Gemma-3-4B-IT-Q4_K_M-s2",
+          "name": "todorov/bggpt:Gemma-3-4B-IT-Q4_K_M-s2",
+          "limit": {
+            "context": 8192
+          }
+        },
+        "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M": {
+          "modelID": "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M",
+          "name": "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx1M-s2": {
+          "modelID": "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx1M-s2",
+          "name": "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx1M-s2",
+          "limit": {
+            "context": 1048576
+          }
+        },
+        "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx256k-s2": {
+          "modelID": "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx256k-s2",
+          "name": "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx256k-s2",
+          "limit": {
+            "context": 262144
+          }
+        },
+        "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx512k-s2": {
+          "modelID": "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx512k-s2",
+          "name": "Muse-Glimmer-1.5-30B-Unbound:Q4_K_M-ctx512k-s2",
+          "limit": {
+            "context": 524288
+          }
+        }
+      }
+    }
+  }
+}

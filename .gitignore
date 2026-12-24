@@ -1,0 +1,11 @@
+# Python bytecode caches
+__pycache__/
+*.pyc
+
+# Harness/tooling artifacts, not project content
+to-continue.txt
+
+# Config backups written by sync_ollama_models.py — git history is the backup;
+# the working-tree files stay on disk as local rollback copies
+*.bak
+*.bak.*
